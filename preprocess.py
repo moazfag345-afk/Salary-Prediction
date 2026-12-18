@@ -1,8 +1,13 @@
 
 import pandas as pd
 import joblib
+from pathlib import Path
 
-preprocessors = joblib.load("model/preprocessors.pkl")
+BASE_DIR = Path(__file__).parent
+
+preprocessors = joblib.load(
+    BASE_DIR / "preprocessors.pkl"
+)
 
 
 def preprocess_data(data):
