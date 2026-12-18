@@ -2,10 +2,14 @@
 import streamlit as st
 import joblib
 import pandas as pd
+from pathlib import Path
 
 from model.preprocess import preprocess_data
 
-model = joblib.load("model/salary_model.pkl")
+BASE_DIR = Path(__file__).parent
+MODEL_PATH = BASE_DIR / "model" / "salary_model.pkl"
+
+model = joblib.load(MODEL_PATH)
 
 
 st.title("Salary Prediction")
